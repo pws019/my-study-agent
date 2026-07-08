@@ -6,7 +6,7 @@
     "build": "react-router build",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "dev:bare": "react-router dev"
+    "dev": "react-router dev"
   },
   "dependencies": {
     "@my-study-agent/api": "workspace:*",

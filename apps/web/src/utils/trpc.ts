@@ -6,9 +6,17 @@ import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { toast } from "sonner";
 
 function getServerUrl(url: string) {
+  // 如果是生产环境，或者当前处于线上域名，强行使用相对路径（同域部署）
+  if (typeof window !== "undefined") {
+    const isProd = !window.location.hostname.includes("localhost") && !window.location.hostname.includes("127.0.0.1");
+    if (isProd) {
+      return ""; // 返回空字符串，配合后缀拼出类似 "/trpc" 的相对路径，自动路由到线上同域后端
+    }
+  }
+
   const normalized = url.endsWith("/") ? url.slice(0, -1) : url;
 
-  if (!normalized.startsWith("/")) {
+  if (normalized && !normalized.startsWith("/")) {
     return normalized;
   }
 

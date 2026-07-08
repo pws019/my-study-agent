@@ -6,7 +6,6 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { Agent } from "@mastra/core/agent";
-import { serveStatic } from "hono/cloudflare-workers";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -29,9 +28,7 @@ app.use(
   }),
 );
 
-app.get("/", (c) => {
-  return c.text("OK");
-});
+
 
 app.post("/chat", async (c) => {
   const { prompt, threadId } = await c.req.json<{ prompt: string; threadId: string }>();
@@ -41,7 +38,7 @@ app.post("/chat", async (c) => {
 
   const ip = c.req.header("cf-connecting-ip") || "127.0.0.1";
   const kvKey = `thread:${ip}:${threadId}`;
-  
+
   // 1. 从 Cloudflare KV 读取历史记录
   const rawHistory = await c.env.KV.get(kvKey);
   const messages = rawHistory ? JSON.parse(rawHistory) : [];
@@ -52,11 +49,11 @@ app.post("/chat", async (c) => {
 
   // 3. 使用绑定的 API Key 初始化 Agent
   const agent = new Agent({
+    id: "EdgeHelperAgent",
     name: "EdgeHelperAgent",
     instructions: "你是一个运行在边缘计算环境的助手，解答用户的提问，并保持一致的上下文记忆。",
     model: {
-      provider: "google",
-      name: "gemini-flash-latest",
+      id: "google/gemini-flash-latest",
       apiKey: c.env.GEMINI_API_KEY,
     },
   });
@@ -77,17 +74,43 @@ app.post("/chat", async (c) => {
   });
 });
 
-// 6. 静态资源托管与 SPA 路由回退 (处理前端 React 静态页面)
+// 6. 本地开发环境下，将非 API 静态请求代理到 Vite 开发服务器，实现免构建前端热更新
 app.get("/*", async (c, next) => {
-  const handler = serveStatic({ root: "./" });
-  const response = await handler(c, next);
+  const path = c.req.path;
   
-  // 如果静态资产不存在 (404) 且不是 API 请求，回退并渲染 index.html (SPA 客户端路由)
-  if (response && response.status === 404) {
-    const fallbackHandler = serveStatic({ path: "./index.html" });
-    return fallbackHandler(c, next);
+  // 排除已注册的 API 路由和 TRPC 路由
+  if (path.startsWith("/trpc") || path.startsWith("/chat")) {
+    return c.notFound();
   }
-  return response;
+
+  const host = c.req.header("host") || "";
+  const isLocalRequest = host.includes("localhost") || host.includes("127.0.0.1") || host.includes("3000");
+
+  if (isLocalRequest && env.CORS_ORIGIN && env.CORS_ORIGIN.includes("localhost")) {
+    const targetUrl = `${env.CORS_ORIGIN}${c.req.path}${
+      c.req.url.includes("?") ? c.req.url.slice(c.req.url.indexOf("?")) : ""
+    }`;
+
+    try {
+      const headers = new Headers(c.req.raw.headers);
+      headers.set("host", new URL(env.CORS_ORIGIN).host);
+
+      const response = await fetch(targetUrl, {
+        method: c.req.method,
+        headers,
+      });
+
+      return new Response(response.body, response);
+    } catch (e) {
+      return c.text(
+        `Vite dev server at ${env.CORS_ORIGIN} is not running. Please start it using 'pnpm run dev'.\nError: ${e}`,
+        502
+      );
+    }
+  }
+
+  // 非本地开发请求，放行给 Cloudflare Workers Static Assets 处理
+  return next();
 });
 
 export default app;
