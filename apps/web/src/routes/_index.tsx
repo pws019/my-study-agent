@@ -291,7 +291,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-bold tracking-tight text-foreground">载入智能体对话</h3>
               <p className="text-xs/relaxed text-muted-foreground px-1">
-                请输入一个唯一的用户名作为您的会话标识。同一个用户名在不同设备上可共享记忆。
+                请输入一个用户名作为您的会话标识，用于在当前设备上恢复历史对话记忆。
               </p>
             </div>
 
