@@ -74,12 +74,30 @@ app.post("/chat", async (c) => {
   });
 });
 
+app.post("/clear-chat", async (c) => {
+  const { threadId } = await c.req.json<{ threadId: string }>();
+  if (!threadId) {
+    return c.json({ error: "Missing threadId" }, 400);
+  }
+
+  const ip = c.req.header("cf-connecting-ip") || "127.0.0.1";
+  const kvKey = `thread:${ip}:${threadId}`;
+
+  // 从 Cloudflare KV 彻底删除历史记录
+  await c.env.KV.delete(kvKey);
+
+  return c.json({
+    success: true,
+    message: `Successfully cleared session for ${threadId}`,
+  });
+});
+
 // 6. 本地开发环境下，将非 API 静态请求代理到 Vite 开发服务器，实现免构建前端热更新
 app.get("/*", async (c, next) => {
   const path = c.req.path;
   
   // 排除已注册的 API 路由和 TRPC 路由
-  if (path.startsWith("/trpc") || path.startsWith("/chat")) {
+  if (path.startsWith("/trpc") || path.startsWith("/chat") || path.startsWith("/clear-chat")) {
     return c.notFound();
   }
 

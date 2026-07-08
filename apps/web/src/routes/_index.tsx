@@ -8,6 +8,7 @@ import { Bubble, BubbleContent, BubbleGroup } from "@my-study-agent/ui/component
 import { MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem } from "@my-study-agent/ui/components/message-scroller";
 import { toast } from "sonner";
 import { SendIcon, BotIcon, UserIcon, Trash2Icon } from "lucide-react";
+import { Markdown } from "../components/Markdown";
 
 import type { Route } from "./+types/_index";
 
@@ -115,16 +116,37 @@ export default function Home() {
     }
   };
 
-  const clearSession = () => {
+  const clearSession = async () => {
     if (window.confirm("确定要退出当前会话并清空聊天记录吗？")) {
-      if (confirmedUsername) {
-        localStorage.removeItem(`chat_history:${confirmedUsername}`);
+      const targetUsername = confirmedUsername;
+
+      // 1. 先清理本地状态，保障前端立刻响应
+      if (targetUsername) {
+        localStorage.removeItem(`chat_history:${targetUsername}`);
       }
       localStorage.removeItem("chat_username");
       setConfirmedUsername(null);
       setUsername("");
       setMessages([]);
-      toast.info("已退出当前会话");
+
+      // 2. 异步向后端发送清理 KV 请求
+      if (targetUsername) {
+        try {
+          await fetch("/clear-chat", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ threadId: targetUsername }),
+          });
+          toast.success("已成功清空云端会话历史");
+        } catch (error) {
+          console.error("Failed to clear KV history:", error);
+          toast.error("清空云端历史失败，请检查网络");
+        }
+      } else {
+        toast.info("已退出当前会话");
+      }
     }
   };
 
@@ -194,8 +216,12 @@ export default function Home() {
                               : "bg-card border border-border/80 text-foreground"
                           }`}
                         >
-                          <BubbleContent className="text-[13.5px] leading-relaxed whitespace-pre-wrap p-0">
-                            {msg.content}
+                          <BubbleContent className="text-[13.5px] leading-relaxed p-0">
+                            {msg.role === "user" ? (
+                              <div className="whitespace-pre-wrap">{msg.content}</div>
+                            ) : (
+                              <Markdown content={msg.content} />
+                            )}
                           </BubbleContent>
                         </Bubble>
                       </BubbleGroup>
