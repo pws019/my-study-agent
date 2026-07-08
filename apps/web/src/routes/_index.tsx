@@ -198,10 +198,10 @@ export default function Home() {
                   messages.map((msg, index) => (
                     <MessageScrollerItem
                       key={index}
-                      className={`flex gap-4 w-full ${msg.role === "user" ? "justify-end animate-in slide-in-from-bottom-2 duration-200" : "justify-start animate-in slide-in-from-bottom-2 duration-300"}`}
+                      className={`flex gap-4 w-full items-start ${msg.role === "user" ? "justify-end animate-in slide-in-from-bottom-2 duration-200" : "justify-start animate-in slide-in-from-bottom-2 duration-300"}`}
                     >
                       {msg.role === "assistant" && (
-                        <div className="flex h-9 w-9 shrink-0 select-none items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-primary shadow-sm">
+                        <div className="flex h-9 w-9 shrink-0 select-none items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-primary shadow-sm mt-[5px]">
                           <BotIcon className="h-4.5 w-4.5" />
                         </div>
                       )}
@@ -227,7 +227,7 @@ export default function Home() {
                       </BubbleGroup>
 
                       {msg.role === "user" && (
-                        <div className="flex h-9 w-9 shrink-0 select-none items-center justify-center rounded-full bg-muted border border-border/60 text-muted-foreground shadow-sm">
+                        <div className="flex h-9 w-9 shrink-0 select-none items-center justify-center rounded-full bg-muted border border-border/60 text-muted-foreground shadow-sm mt-[5px]">
                           <UserIcon className="h-4.5 w-4.5" />
                         </div>
                       )}
@@ -265,7 +265,7 @@ export default function Home() {
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder={confirmedUsername ? "给智能体发送消息..." : "请先输入用户名..."}
                 disabled={!confirmedUsername || loading}
-                className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-3 text-[14px] h-auto placeholder:text-muted-foreground/70"
+                className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-3 text-[15.5px] h-auto placeholder:text-muted-foreground/70"
               />
               <Button 
                 type="submit" 
