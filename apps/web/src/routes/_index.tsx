@@ -170,7 +170,7 @@ export default function Home() {
           )}
         </div>
         {confirmedUsername && (
-          <Button variant="ghost" size="icon" onClick={clearSession} title="退出并清除记录">
+          <Button variant="ghost" size="icon" onClick={clearSession} title="退出并清除记录" className="rounded-full">
             <Trash2Icon className="h-4 w-4 text-muted-foreground hover:text-destructive transition-colors" />
           </Button>
         )}
@@ -257,23 +257,25 @@ export default function Home() {
         </MessageScrollerProvider>
 
         {/* 底层输入栏 - 符合 DESIGN.md Level 1 Card 纯白感 */}
-        <div className="border-t border-border/80 p-5 bg-card">
-          <form onSubmit={handleSendMessage} className="max-w-3xl mx-auto flex gap-3">
-            <Input
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder={confirmedUsername ? "给智能体发送消息..." : "请先输入用户名..."}
-              disabled={!confirmedUsername || loading}
-              className="flex-1 bg-input/60 border border-border/60 hover:border-border/80 focus:bg-background rounded-[10px] px-4 py-2.5 transition-all text-sm duration-200"
-            />
-            <Button 
-              type="submit" 
-              disabled={!confirmedUsername || loading || !inputText.trim()} 
-              size="icon"
-              className="bg-primary hover:bg-primary/95 text-primary-foreground rounded-[10px] transition-all duration-200 active:scale-95"
-            >
-              <SendIcon className="h-4.5 w-4.5" />
-            </Button>
+        <div className="border-t border-border/60 px-6 py-6 bg-background">
+          <form onSubmit={handleSendMessage} className="max-w-3xl mx-auto flex gap-3 items-center">
+            <div className="relative flex-1 flex items-center bg-card border border-border/80 rounded-2xl px-4 py-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:border-border transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20">
+              <Input
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder={confirmedUsername ? "给智能体发送消息..." : "请先输入用户名..."}
+                disabled={!confirmedUsername || loading}
+                className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-3 text-[14px] h-auto placeholder:text-muted-foreground/70"
+              />
+              <Button 
+                type="submit" 
+                disabled={!confirmedUsername || loading || !inputText.trim()} 
+                size="icon"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-9 w-9 shrink-0 transition-all duration-200 active:scale-95"
+              >
+                <SendIcon className="h-4 w-4" />
+              </Button>
+            </div>
           </form>
         </div>
       </main>

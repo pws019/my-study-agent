@@ -1,20 +1,23 @@
 import { NavLink } from "react-router";
-
 import { ModeToggle } from "./mode-toggle";
 
 export default function Header() {
   const links = [{ to: "/", label: "Home" }] as const;
 
   return (
-    <div>
-      <div className="flex flex-row items-center justify-between px-2 py-1">
-        <nav className="flex gap-4 text-lg">
+    <div className="border-b border-border/60 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="flex h-14 items-center justify-between px-6">
+        <nav className="flex items-center gap-6 text-sm font-medium">
           {links.map(({ to, label }) => {
             return (
               <NavLink
                 key={to}
                 to={to}
-                className={({ isActive }) => (isActive ? "font-bold" : "")}
+                className={({ isActive }) =>
+                  `transition-colors hover:text-foreground/80 ${
+                    isActive ? "text-foreground font-semibold" : "text-foreground/60"
+                  }`
+                }
                 end
               >
                 {label}
@@ -26,7 +29,6 @@ export default function Header() {
           <ModeToggle />
         </div>
       </div>
-      <hr />
     </div>
   );
 }
