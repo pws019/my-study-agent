@@ -267,9 +267,9 @@ export default function Home() {
                 disabled={!confirmedUsername || loading}
                 className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-1.5 text-[14.5px] md:text-[14.5px] h-auto placeholder:text-muted-foreground/70 disabled:bg-transparent dark:disabled:bg-transparent"
               />
-              <Button 
-                type="submit" 
-                disabled={!confirmedUsername || loading || !inputText.trim()} 
+              <Button
+                type="submit"
+                disabled={!confirmedUsername || loading || !inputText.trim()}
                 size="icon"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-9 w-9 shrink-0 transition-all duration-200 active:scale-95"
               >
@@ -306,7 +306,7 @@ export default function Home() {
                     setUsername(e.target.value);
                     if (e.target.value.trim()) setValidationError("");
                   }}
-                  className="w-full text-center bg-input/60 border border-border/60 hover:border-border/80 focus:border-primary/80 focus:bg-background rounded-[10px] px-4 py-2.5 transition-all text-sm duration-200"
+                  className="w-full text-center bg-input/60 border border-border/60 hover:border-border/80 focus:border-primary/80 focus:bg-background rounded-[10px] px-4 py-2.5 h-10 transition-all text-sm duration-200 placeholder:text-muted-foreground/40"
                   autoFocus
                   maxLength={32}
                 />
@@ -315,10 +315,10 @@ export default function Home() {
                 )}
               </div>
 
-              <Button 
-                type="submit" 
-                disabled={!username.trim()} 
-                className="w-full bg-primary hover:bg-primary/95 text-primary-foreground rounded-[10px] py-2.5 transition-all duration-200 active:scale-95 text-sm font-medium"
+              <Button
+                type="submit"
+                disabled={!username.trim()}
+                className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground rounded-[10px] py-3 transition-all duration-200 active:scale-95 text-sm font-medium"
               >
                 进入对话空间
               </Button>
