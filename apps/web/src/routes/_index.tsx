@@ -265,7 +265,7 @@ export default function Home() {
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder={confirmedUsername ? "给智能体发送消息..." : "请先输入用户名..."}
                 disabled={!confirmedUsername || loading}
-                className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-3 text-[15.5px] h-auto placeholder:text-muted-foreground/70"
+                className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-3 text-[15.5px] md:text-[15.5px] h-auto placeholder:text-muted-foreground/70 disabled:bg-transparent dark:disabled:bg-transparent"
               />
               <Button 
                 type="submit" 
