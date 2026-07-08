@@ -153,7 +153,7 @@ export default function Home() {
   return (
     <div className="relative flex flex-col h-full bg-background text-foreground overflow-hidden">
       {/* 头部状态栏 - 符合 DESIGN.md Level 1 Card 感觉，纯白底与细灰色边框 */}
-      <header className="flex items-center justify-between border-b border-border/80 px-6 py-4 bg-card">
+      <header className="flex items-center justify-between border-b border-border/80 px-6 py-2.5 bg-card">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <div
@@ -259,13 +259,13 @@ export default function Home() {
         {/* 底层输入栏 - 符合 DESIGN.md Level 1 Card 纯白感 */}
         <div className="border-t border-border/60 px-6 py-6 bg-background">
           <form onSubmit={handleSendMessage} className="max-w-3xl mx-auto flex gap-3 items-center">
-            <div className="relative flex-1 flex items-center bg-card border border-border/80 rounded-2xl px-4 py-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:border-border transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20">
+            <div className="relative flex-1 flex items-center bg-card border border-border/80 rounded-2xl px-4 py-1 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:border-border transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20">
               <Input
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder={confirmedUsername ? "给智能体发送消息..." : "请先输入用户名..."}
                 disabled={!confirmedUsername || loading}
-                className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-3 text-[15.5px] md:text-[15.5px] h-auto placeholder:text-muted-foreground/70 disabled:bg-transparent dark:disabled:bg-transparent"
+                className="flex-1 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-1.5 text-[14.5px] md:text-[14.5px] h-auto placeholder:text-muted-foreground/70 disabled:bg-transparent dark:disabled:bg-transparent"
               />
               <Button 
                 type="submit" 

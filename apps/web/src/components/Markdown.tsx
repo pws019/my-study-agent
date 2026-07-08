@@ -11,7 +11,7 @@ export const Markdown: React.FC<MarkdownProps> = ({ content }) => {
   const parts = content.split(/(```[\s\S]*?```)/g);
 
   return (
-    <div className="space-y-3.5 text-[13.5px] leading-relaxed text-foreground/90">
+    <div className="space-y-3.5 text-[13.5px] leading-relaxed text-foreground/90 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
       {parts.map((part, index) => {
         if (part.startsWith("```")) {
           // Parse code block
