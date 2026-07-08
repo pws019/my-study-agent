@@ -1,0 +1,31 @@
+// Better-T-Stack
+//
+// Website: https://www.better-t-stack.dev/
+// Stack Builder: https://www.better-t-stack.dev/new
+// Analytics: https://www.better-t-stack.dev/analytics
+// Showcase: https://www.better-t-stack.dev/showcase
+// Sponsor: https://github.com/sponsors/AmanVarshney01
+//
+// Add new addons with: pnpm dlx create-better-t-stack add
+// This file is safe to delete
+
+{
+  "$schema": "https://r2.better-t-stack.dev/schema.json",
+  "version": "3.36.2",
+  "createdAt": "2026-07-08T00:51:11.895Z",
+  "reproducibleCommand": "pnpm create better-t-stack@latest my-study-agent --frontend react-router --backend hono --runtime workers --database none --orm none --api trpc --auth none --payments none --addons turborepo skills mcp --examples none --db-setup none --web-deploy cloudflare --server-deploy cloudflare --git --package-manager pnpm --install",
+  "database": "none",
+  "orm": "none",
+  "backend": "hono",
+  "runtime": "workers",
+  "frontend": ["react-router"],
+  "addons": ["turborepo", "skills", "mcp"],
+  "examples": [],
+  "auth": "none",
+  "payments": "none",
+  "packageManager": "pnpm",
+  "dbSetup": "none",
+  "api": "trpc",
+  "webDeploy": "cloudflare",
+  "serverDeploy": "cloudflare",
+}
