@@ -57,7 +57,7 @@ export default function App() {
           <Header />
           <Outlet />
         </div>
-        <Toaster richColors />
+        <Toaster richColors position="top-right" duration={3000} closeButton />
       </ThemeProvider>
       <ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
     </QueryClientProvider>
